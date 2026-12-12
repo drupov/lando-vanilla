@@ -15,7 +15,6 @@ echo "config:" >> .lando.yml
 echo "  via: nginx" >> .lando.yml
 echo "  webroot: web" >> .lando.yml
 echo "  php: 8.5" >> .lando.yml
-echo "  composer_version: 2.9.3" >> .lando.yml
 echo "  database: mysql:8.4" >> .lando.yml
 echo "  xdebug: true" >> .lando.yml
 echo "services:" >> .lando.yml
