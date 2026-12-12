@@ -44,8 +44,7 @@ if [[ ${skip:-} ]]; then
    exit 0
 fi
 
-# TODO: Remove @beta when Drupal 12 has a stable release.
-lando composer create-project drupal/recommended-project:^12@beta drupal12 --no-interaction --no-install
+lando composer create-project drupal/recommended-project:^12 drupal12 --no-interaction --no-install
 cd drupal12
 lando composer remove drupal/core-project-message --no-interaction
 lando composer config --unset extra.drupal-core-project-message --no-interaction
@@ -58,7 +57,7 @@ lando composer config --unset support --no-interaction
 lando composer config --json repositories.dcg-symfony8 '{"type":"package","package":{"name":"chi-teck/drupal-code-generator","version":"4.3.x-dev","source":{"url":"https://github.com/Chi-teck/drupal-code-generator.git","type":"git","reference":"sym-8"},"require":{"php":">=8.3.0","ext-json":"*","psr/event-dispatcher":"^1.0","psr/log":"^3.0","symfony/console":"^7.4 || ^8","symfony/dependency-injection":"^7.4 || ^8","symfony/filesystem":"^7.4 || ^8","symfony/string":"^7.4 || ^8","twig/twig":"^3.4"}}}' --no-interaction
 lando composer require drush/drush:14.x-dev grasmash/yaml-cli:4.x-dev chi-teck/drupal-code-generator:4.3.x-dev --with-all-dependencies --no-interaction
 lando composer config allow-plugins.tbachert/spi true --no-interaction
-lando composer require drupal/core-dev:^12@beta --dev --with-all-dependencies --no-interaction
+lando composer require drupal/core-dev:^12 --dev --with-all-dependencies --no-interaction
 lando composer config allow-plugins.cweagans/composer-patches true --no-interaction
 lando composer require cweagans/composer-patches:~2.0 --no-interaction
 
@@ -78,9 +77,9 @@ echo "\$settings['config_sync_directory'] = '../config/sync';" >> web/sites/defa
 # TODO: Update these database credentials when this switches to Lando's Drupal 12 recipe.
 lando drush site-install --account-pass=admin --db-url=mysql://drupal11:drupal11@database/drupal11 --site-name=$appName --yes
 
-# These starter modules have releases that declare Drupal 12 compatibility.
+# Devel 5.6 is the first release compatible with Drupal 12 and Symfony 8.
 lando composer require drupal/navigation_extra_tools:^1.3 --no-interaction
-lando composer require drupal/devel:^5.5 drupal/module_filter:^6.0 --dev --no-interaction
+lando composer require 'drupal/devel:^5.6@RC' drupal/module_filter:^6.0 --dev --with-all-dependencies --no-interaction
 # TODO: Add drupal/coffee and drupal/fpa once compatible Drupal 12 releases are available.
 lando drush pm-enable devel devel_generate module_filter navigation_extra_tools --yes
 
